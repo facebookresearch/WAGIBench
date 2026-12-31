@@ -408,9 +408,12 @@ if __name__ == "__main__":
     for model in MODELS:
         try:
             total = len(results[model][in_subset][out_subset])
-            mean, ci_lower, ci_upper = bootstrap_ci(
-                results[model][in_subset][out_subset]
-            )
+            if total == 0:
+                mean, ci_lower, ci_upper = 0, 0, 0
+            else:
+                mean, ci_lower, ci_upper = bootstrap_ci(
+                    results[model][in_subset][out_subset]
+                )
         except:
             total, mean, ci_lower, ci_upper = 0, 0, 0, 0
         # Store results with appropriate formatting
